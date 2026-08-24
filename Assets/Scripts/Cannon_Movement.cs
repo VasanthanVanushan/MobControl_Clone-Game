@@ -6,6 +6,9 @@ public class Cannon_Movement : MonoBehaviour
 
     private bool isDragging = false;
     private float lastMouseX;
+
+    public Mob_Spawner mobSpawner;
+    
     void Start()
     {
         
@@ -28,12 +31,16 @@ public class Cannon_Movement : MonoBehaviour
         {
             isDragging = true;
             lastMouseX = Input.mousePosition.x;
+
+            mobSpawner.SpawnMob();
         }
 
         if (Input.GetMouseButton(0) && isDragging)
         {
             float currentMouseX = Input.mousePosition.x;
             float mouseDeltaX = currentMouseX - lastMouseX;
+
+            mobSpawner.SpawnMob();
 
             transform.position += Vector3.right * mouseDeltaX * moveSpeed * Time.deltaTime;
 
