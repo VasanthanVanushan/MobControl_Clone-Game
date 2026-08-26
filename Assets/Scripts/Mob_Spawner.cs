@@ -6,7 +6,7 @@ public class Mob_Spawner : MonoBehaviour
     public Transform spawnPoint;
     public float spawnInterval = 1f;
     private float spawnTimer = 0f;
-
+    public Transform mobParent;
 
     void Update()
     {
@@ -18,7 +18,7 @@ public class Mob_Spawner : MonoBehaviour
     {
         if (spawnTimer >= spawnInterval)
         {
-            Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity);
+            Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
 
             spawnTimer = 0f;
         }
