@@ -12,6 +12,8 @@ public class Enemy_MobController : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.MovePosition(rb.position + Vector3.back * moveSpeed * Time.fixedDeltaTime);
+        //rb.MovePosition(rb.position + Vector3.back * moveSpeed * Time.fixedDeltaTime);
+
+        rb.linearVelocity = new Vector3(0f,rb.linearVelocity.y,-moveSpeed);
     }
 }
