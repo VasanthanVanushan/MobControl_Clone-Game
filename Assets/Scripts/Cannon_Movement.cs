@@ -8,6 +8,9 @@ public class Cannon_Movement : MonoBehaviour
     private float lastMouseX;
 
     public Mob_Spawner mobSpawner;
+
+    public float minX = -8f; 
+    public float maxX = 8f;
     
     void Start()
     {
@@ -51,5 +54,10 @@ public class Cannon_Movement : MonoBehaviour
         {
             isDragging = false;
         }
+
+        //Clamp cannon position 
+        Vector3 position = transform.position; 
+        position.x = Mathf.Clamp(position.x, minX, maxX); 
+        transform.position = position;
     }
 }
