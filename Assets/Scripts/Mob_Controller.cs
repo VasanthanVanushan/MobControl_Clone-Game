@@ -15,4 +15,13 @@ public class Mob_Controller : MonoBehaviour
     {
         rb.MovePosition(rb.position + Vector3.forward * moveSpeed * Time.fixedDeltaTime);
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("EnemyMob"))
+        {
+            Destroy(collision.gameObject);
+            Destroy(gameObject);
+        }
+    }
 }

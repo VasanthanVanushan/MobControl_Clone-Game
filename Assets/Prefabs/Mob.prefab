@@ -119,10 +119,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.29776037
+  m_Radius: 0.3300563
   m_Height: 2.5240452
   m_Direction: 1
-  m_Center: {x: 0.0005642431, y: 1.2474698, z: 0.06228766}
+  m_Center: {x: 0.0007264529, y: 1.2474698, z: 0.06228763}
 --- !u!114 &2857991296378458388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 5
+  hasPassedMultiplier: 0
 --- !u!54 &3257407346459384266
 Rigidbody:
   m_ObjectHideFlags: 0
