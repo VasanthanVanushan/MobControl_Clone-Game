@@ -8,10 +8,13 @@ public class Mob_Controller : MonoBehaviour
     private Rigidbody rb;
     public HashSet<int> passedGates = new HashSet<int>();
 
+    public GameObject collisionEffect;
+    public Transform collisionEffectParent;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        collisionEffectParent = GameObject.FindGameObjectWithTag("CollisionEffect").transform;
     }
 
     void FixedUpdate()
@@ -25,13 +28,18 @@ public class Mob_Controller : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("EnemyMob"))
         {
+            // Get the collision position
+            Vector3 collisionPosition = collision.contacts[0].point;
+
+            // Create collision effect
+            Instantiate(collisionEffect, collisionPosition, Quaternion.identity,collisionEffectParent);
             StartCoroutine(DestroyMobs(collision.gameObject));
         }
     }
 
     private IEnumerator DestroyMobs(GameObject enemyMob)
     {
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.15f);
         Destroy(enemyMob);
         Destroy(gameObject);
     }
