@@ -1,11 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class Mob_Controller : MonoBehaviour
 {
     public float moveSpeed = 5f;
     private Rigidbody rb;
-    public bool hasPassedMultiplier = false;
+    public HashSet<int> passedGates = new HashSet<int>();
+
 
     void Start()
     {

@@ -5,6 +5,19 @@ public class Mob_MultiplierGate : MonoBehaviour
     public int multiplier = 2;
     public GameObject mobPrefab;
     public Transform mobParent;
+    private int gateID;
+
+
+    private void Awake()
+    {
+        // Gives this gate a unique ID
+        gateID = GetInstanceID();
+    }
+
+    private void Start()
+    {
+        mobParent = GameObject.FindGameObjectWithTag("MobParent").transform;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -13,10 +26,15 @@ public class Mob_MultiplierGate : MonoBehaviour
 
         Mob_Controller mob = other.GetComponent<Mob_Controller>();
 
-        if (mob == null || mob.hasPassedMultiplier)
+        if (mob == null)
             return;
 
-        mob.hasPassedMultiplier = true;
+        // Check if THIS mob already passed THIS gate
+        if (mob.passedGates.Contains(gateID))
+            return;
+
+        // Mark this specific gate as passed
+        mob.passedGates.Add(gateID);
 
         Vector3 spawnPosition = other.transform.position;
 
@@ -30,9 +48,17 @@ public class Mob_MultiplierGate : MonoBehaviour
 
             if (newMobController != null)
             {
-                newMobController.hasPassedMultiplier = true;
+                // Copy the gates already passed by the original mob
+                foreach (int passedGateID in mob.passedGates)
+                {
+                    newMobController.passedGates.Add(passedGateID);
+                }
             }
         }
+    }
 
+    public void SetMultiplier(int value)
+    {
+        multiplier = value;
     }
 }
