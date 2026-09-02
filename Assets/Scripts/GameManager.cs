@@ -1,8 +1,12 @@
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
+
+    public TextMeshProUGUI gameOverUI;
+    public TextMeshProUGUI baseDestroyedUI;
 
      private void Awake()
     {
@@ -19,5 +23,11 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("Game Over!");
+        gameOverUI.gameObject.SetActive(true);
+    }
+
+    public void baseDestroyed()
+    {
+        baseDestroyedUI.gameObject.SetActive(true);
     }
 }
