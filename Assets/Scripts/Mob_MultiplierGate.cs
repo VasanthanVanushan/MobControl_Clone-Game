@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class Mob_MultiplierGate : MonoBehaviour
 {
@@ -6,7 +7,7 @@ public class Mob_MultiplierGate : MonoBehaviour
     public GameObject mobPrefab;
     public Transform mobParent;
     private int gateID;
-
+    public TMP_Text multiplierText;
 
     private void Awake()
     {
@@ -17,6 +18,7 @@ public class Mob_MultiplierGate : MonoBehaviour
     private void Start()
     {
         mobParent = GameObject.FindGameObjectWithTag("MobParent").transform;
+        UpdateMultiplierText();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -60,5 +62,14 @@ public class Mob_MultiplierGate : MonoBehaviour
     public void SetMultiplier(int value)
     {
         multiplier = value;
+        UpdateMultiplierText();
+    }
+
+    private void UpdateMultiplierText()
+    {
+        if (multiplierText != null)
+        {
+            multiplierText.text = "×" + multiplier;
+        }
     }
 }
