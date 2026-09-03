@@ -12,10 +12,13 @@ public class Cannon_Movement : MonoBehaviour
     public float minX = -8f; 
     public float maxX = 8f;
 
+    public Transform endPoint1;
+    private Vector3 nextCannonPosition;
+    private bool hasMovedToNextPosition = false;
     
     void Start()
     {
-        
+        nextCannonPosition = endPoint1.position;
     }
 
     void Update()
@@ -60,5 +63,26 @@ public class Cannon_Movement : MonoBehaviour
         Vector3 position = transform.position; 
         position.x = Mathf.Clamp(position.x, minX, maxX); 
         transform.position = position;
+
+        MoveToNextPosition();
     }
+
+    private void MoveToNextPosition()
+    {
+        if (GameManager.Instance == null)
+            return;
+
+        if (!GameManager.Instance.subBaseDestroyed)
+            return;
+
+        if (hasMovedToNextPosition)
+            return;
+
+
+        transform.parent.position = nextCannonPosition;
+
+        hasMovedToNextPosition = true;
+    }
+
+    
 }

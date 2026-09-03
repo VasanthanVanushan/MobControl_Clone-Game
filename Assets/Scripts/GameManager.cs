@@ -8,6 +8,8 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI gameOverUI;
     public TextMeshProUGUI baseDestroyedUI;
 
+    public bool subBaseDestroyed;
+
      private void Awake()
     {
         if (Instance == null)
@@ -29,5 +31,6 @@ public class GameManager : MonoBehaviour
     public void baseDestroyed()
     {
         baseDestroyedUI.gameObject.SetActive(true);
+        subBaseDestroyed = true;
     }
 }
