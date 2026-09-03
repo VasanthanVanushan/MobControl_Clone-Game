@@ -8,6 +8,8 @@ public class Mob_Spawner : MonoBehaviour
     private float spawnTimer = 0f;
     public Transform mobParent;
 
+     public Animator cannonAnimator;
+
     void Update()
     {
         spawnTimer += Time.deltaTime;
@@ -18,6 +20,11 @@ public class Mob_Spawner : MonoBehaviour
     {
         if (spawnTimer >= spawnInterval)
         {
+            if (cannonAnimator != null)
+            {
+                cannonAnimator.SetTrigger("MobSpawn");
+            }
+
             Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
 
             spawnTimer = 0f;

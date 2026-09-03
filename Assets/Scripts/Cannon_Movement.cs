@@ -11,6 +11,7 @@ public class Cannon_Movement : MonoBehaviour
 
     public float minX = -8f; 
     public float maxX = 8f;
+
     
     void Start()
     {
