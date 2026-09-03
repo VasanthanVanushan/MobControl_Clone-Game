@@ -15,6 +15,8 @@ public class Cannon_Movement : MonoBehaviour
     public Transform endPoint1;
     private Vector3 nextCannonPosition;
     private bool hasMovedToNextPosition = false;
+
+    public Animator playerAnimator;
     
     void Start()
     {
@@ -79,9 +81,11 @@ public class Cannon_Movement : MonoBehaviour
             return;
 
 
-        transform.parent.position = nextCannonPosition;
+        //transform.parent.position = nextCannonPosition;
 
         hasMovedToNextPosition = true;
+
+        playerAnimator.SetTrigger("NewPosition");
     }
 
     

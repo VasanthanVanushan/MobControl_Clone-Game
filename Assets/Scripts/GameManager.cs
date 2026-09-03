@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
 
     public bool subBaseDestroyed;
 
+    public GameObject mobParent;
+
      private void Awake()
     {
         if (Instance == null)
@@ -32,5 +34,17 @@ public class GameManager : MonoBehaviour
     {
         baseDestroyedUI.gameObject.SetActive(true);
         subBaseDestroyed = true;
+
+
+        ClearMobs();
     }
+
+    public void ClearMobs()
+    {
+        for (int i = mobParent.transform.childCount - 1; i >= 0; i--)
+        {
+            Destroy(mobParent.transform.GetChild(i).gameObject);
+        }
+    }
+
 }

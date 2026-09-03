@@ -264,6 +264,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 181008490}
+  - component: {fileID: 181008491}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -288,6 +289,28 @@ Transform:
   - {fileID: 330585546}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &181008491
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181008489}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: edb2a04c6985abe44bd08175fcd0ed00, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1013,6 +1036,7 @@ MonoBehaviour:
   gameOverUI: {fileID: 2125159576}
   baseDestroyedUI: {fileID: 1925267474}
   subBaseDestroyed: 0
+  mobParent: {fileID: 131016061}
 --- !u!4 &991163393
 Transform:
   m_ObjectHideFlags: 0
@@ -1382,6 +1406,7 @@ MonoBehaviour:
   minX: -6.7
   maxX: 6.7
   endPoint1: {fileID: 1440210631}
+  playerAnimator: {fileID: 181008491}
 --- !u!1 &1245702549
 GameObject:
   m_ObjectHideFlags: 0
@@ -1568,6 +1593,7 @@ Transform:
   m_Children:
   - {fileID: 356536231}
   - {fileID: 1307677436}
+  - {fileID: 1978907257}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1473436078
@@ -1762,12 +1788,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1978907256}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.023464, y: -2.1081858, z: 30.508675}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.3011732, y: -2.6081858, z: -24.991325}
+  m_LocalScale: {x: 0.05, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1440210631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2125159574
 GameObject:
@@ -2332,7 +2358,6 @@ SceneRoots:
   - {fileID: 181008490}
   - {fileID: 1092956111}
   - {fileID: 131016062}
-  - {fileID: 1978907257}
   - {fileID: 78153019}
   - {fileID: 1473436079}
   - {fileID: 1245702550}

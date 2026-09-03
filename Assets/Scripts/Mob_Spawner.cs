@@ -8,7 +8,7 @@ public class Mob_Spawner : MonoBehaviour
     private float spawnTimer = 0f;
     public Transform mobParent;
 
-     public Animator cannonAnimator;
+    public Animator cannonAnimator;
 
     void Update()
     {
