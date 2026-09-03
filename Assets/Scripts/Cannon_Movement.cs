@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Cannon_Movement : MonoBehaviour
@@ -17,6 +18,7 @@ public class Cannon_Movement : MonoBehaviour
     private bool hasMovedToNextPosition = false;
 
     public Animator playerAnimator;
+    public GameObject speedEffect;
     
     void Start()
     {
@@ -85,6 +87,14 @@ public class Cannon_Movement : MonoBehaviour
 
         hasMovedToNextPosition = true;
 
+        speedEffect.gameObject.SetActive(true);       
+
+        StartCoroutine(Delay());
+    }
+
+    private IEnumerator Delay()
+    {
+        yield return new WaitForSeconds(1f);
         playerAnimator.SetTrigger("NewPosition");
     }
 
