@@ -11,6 +11,7 @@ public class EnemyMob_Spawner : MonoBehaviour
 
     public Transform enemyMobParent;
 
+
     void Update()
     {
         spawnTimer += Time.deltaTime;
@@ -24,6 +25,8 @@ public class EnemyMob_Spawner : MonoBehaviour
 
             spawnTimer = 0f;
         }
+
+        
     }
 
 }

@@ -38,6 +38,11 @@ public class EnemyBase : MonoBehaviour
     {
         GameManager.Instance.baseDestroyed();
 
+        if (CompareTag("MainBase"))
+        {
+            GameManager.Instance.MainBaseDestroyed();
+        }
+
         Instantiate(explosionEffect, transform.position, Quaternion.identity);
 
         Destroy(transform.root.gameObject);

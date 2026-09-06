@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     public GameObject collisionEffect;
     public Transform collisionEffectParent;
 
+    public GameObject newSpawner;
+
 
      private void Awake()
     {
@@ -36,8 +38,10 @@ public class GameManager : MonoBehaviour
 
     public void baseDestroyed()
     {
-        baseDestroyedUI.gameObject.SetActive(true);
+        //baseDestroyedUI.gameObject.SetActive(true);
         subBaseDestroyed = true;
+
+        newSpawner.SetActive(true);
     }
 
     public void ClearMobs()
@@ -57,6 +61,11 @@ public class GameManager : MonoBehaviour
             
             Destroy(child.gameObject);
         }
+    }
+
+    public void MainBaseDestroyed()
+    {
+        baseDestroyedUI.gameObject.SetActive(true);
     }
 
 }

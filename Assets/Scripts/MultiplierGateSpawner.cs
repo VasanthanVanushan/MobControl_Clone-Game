@@ -27,6 +27,9 @@ public class MultiplierGateSpawner : MonoBehaviour
     public int minMultiplier = 2;
     public int maxMultiplier = 4;
 
+    [Header("Continuous Spawning")]
+    public float spawnAheadDistance = 70f;
+
     private void Start()
     {
         SpawnGateRows();
@@ -50,6 +53,23 @@ public class MultiplierGateSpawner : MonoBehaviour
             else
             {
                 SpawnDoubleGate(currentZ);
+            }
+        }
+
+        for (int i = 0; i < numberOfRows; i++)
+        {
+            spawnAheadDistance += Random.Range(minGap, maxGap);
+
+            // 1 or 2 gates
+            int gateCount = Random.Range(1, 3);
+
+            if (gateCount == 1)
+            {
+                SpawnSingleGate(spawnAheadDistance);
+            }
+            else
+            {
+                SpawnDoubleGate(spawnAheadDistance);
             }
         }
     }
