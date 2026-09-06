@@ -8,6 +8,8 @@ TagManager:
   - EnemyMob
   - MobParent
   - CollisionEffect
+  - TAZOFX
+  - MainBase
   layers:
   - Default
   - TransparentFX

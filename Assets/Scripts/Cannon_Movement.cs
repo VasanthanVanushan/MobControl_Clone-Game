@@ -85,11 +85,11 @@ public class Cannon_Movement : MonoBehaviour
 
         //transform.parent.position = nextCannonPosition;
 
-        hasMovedToNextPosition = true;
 
         speedEffect.gameObject.SetActive(true);       
 
         StartCoroutine(Delay());
+        hasMovedToNextPosition = true;
     }
 
     private IEnumerator Delay()
@@ -98,6 +98,9 @@ public class Cannon_Movement : MonoBehaviour
         playerAnimator.SetTrigger("NewPosition");
 
         GameManager.Instance.ClearMobs();
+
+        yield return new WaitForSeconds(2f);
+        GameManager.Instance.allowSpawning = true;
     }
 
     

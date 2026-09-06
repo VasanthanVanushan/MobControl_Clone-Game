@@ -1737,7 +1737,7 @@ GameObject:
   - component: {fileID: 1762795369}
   m_Layer: 0
   m_Name: TriggerAreaEnemy (1)
-  m_TagString: Untagged
+  m_TagString: MainBase
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1770,7 +1770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2968e60c99269dd4c9e84e0c9b3f3c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseValue: 20
+  baseValue: 50
   explosionEffect: {fileID: 8007797489111235381, guid: b2d8db5152bd7c444be4573b2046f0fb, type: 3}
 --- !u!65 &1762795370
 BoxCollider:

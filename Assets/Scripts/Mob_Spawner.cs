@@ -18,23 +18,26 @@ public class Mob_Spawner : MonoBehaviour
 
     public void SpawnMob()
     {
-        if (spawnTimer >= spawnInterval)
+        if (GameManager.Instance.allowSpawning)
         {
-            if (cannonAnimator != null)
+            if (spawnTimer >= spawnInterval)
             {
-                cannonAnimator.SetTrigger("MobSpawn");
+                if (cannonAnimator != null)
+                {
+                    cannonAnimator.SetTrigger("MobSpawn");
+                }
+
+                ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+
+                foreach (ParticleSystem particle in particles)
+                {
+                    particle.Play();
+                }
+
+                Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
+
+                spawnTimer = 0f;
             }
-
-            ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
-
-            foreach (ParticleSystem particle in particles)
-            {
-                particle.Play();
-            }
-
-            Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
-
-            spawnTimer = 0f;
         }
     }
 

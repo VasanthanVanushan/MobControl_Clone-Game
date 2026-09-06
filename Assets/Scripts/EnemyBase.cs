@@ -36,6 +36,8 @@ public class EnemyBase : MonoBehaviour
 
     private void DestroyBase()
     {
+        GameManager.Instance.allowSpawning = false;
+
         GameManager.Instance.baseDestroyed();
 
         if (CompareTag("MainBase"))
