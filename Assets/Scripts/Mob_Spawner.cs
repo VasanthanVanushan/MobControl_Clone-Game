@@ -25,9 +25,17 @@ public class Mob_Spawner : MonoBehaviour
                 cannonAnimator.SetTrigger("MobSpawn");
             }
 
+            ParticleSystem[] particles = GetComponentsInChildren<ParticleSystem>();
+
+            foreach (ParticleSystem particle in particles)
+            {
+                particle.Play();
+            }
+
             Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
 
             spawnTimer = 0f;
         }
     }
+
 }

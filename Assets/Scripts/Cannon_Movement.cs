@@ -96,6 +96,8 @@ public class Cannon_Movement : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         playerAnimator.SetTrigger("NewPosition");
+
+        GameManager.Instance.ClearMobs();
     }
 
     

@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -11,6 +12,9 @@ public class GameManager : MonoBehaviour
     public bool subBaseDestroyed;
 
     public GameObject mobParent;
+    public GameObject collisionEffect;
+    public Transform collisionEffectParent;
+
 
      private void Awake()
     {
@@ -34,16 +38,24 @@ public class GameManager : MonoBehaviour
     {
         baseDestroyedUI.gameObject.SetActive(true);
         subBaseDestroyed = true;
-
-
-        ClearMobs();
     }
 
     public void ClearMobs()
     {
+        StartCoroutine(MobClearing());
+        
+    }
+
+    private IEnumerator MobClearing()
+    {
+        yield return new WaitForSeconds(0.25f);
+
         for (int i = mobParent.transform.childCount - 1; i >= 0; i--)
         {
-            Destroy(mobParent.transform.GetChild(i).gameObject);
+            Transform child = mobParent.transform.GetChild(i);
+            Instantiate(collisionEffect,child.position, Quaternion.identity,collisionEffectParent);
+            
+            Destroy(child.gameObject);
         }
     }
 
