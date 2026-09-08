@@ -21,17 +21,19 @@ public class MenuManager : MonoBehaviour
     //Button for restart
     public void RestartGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        int currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+
+        LoadingScreen.Instance.LoadScene(currentScene);
     }
 
     public void Home()
     {
-        SceneManager.LoadScene(0);
+        LoadingScreen.Instance.LoadScene(0);
     }
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(1);
+        LoadingScreen.Instance.LoadScene(1);
     }
 
 
