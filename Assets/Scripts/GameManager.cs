@@ -18,8 +18,7 @@ public class GameManager : MonoBehaviour
     public GameObject newSpawner;
 
     public bool allowSpawning = true;
-
-
+    
 
      private void Awake()
     {
@@ -37,7 +36,6 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("Game Over!");
         ClearMobs();
-        
         gameOverUI.gameObject.SetActive(true);
 
         allowSpawning = false;

@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class MenuManager : MonoBehaviour
 {
     public static MenuManager Instance;
-    
+
     public void Awake()
     {
          if (Instance == null)
@@ -29,7 +29,10 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
-
+    public void PlayGame()
+    {
+        SceneManager.LoadScene(1);
+    }
 
 
 
