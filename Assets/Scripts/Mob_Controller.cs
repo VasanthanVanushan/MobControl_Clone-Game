@@ -28,6 +28,7 @@ public class Mob_Controller : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("EnemyMob"))
         {
+            AudioManager.Instance.PlayClashSound();
             // Get the collision position
             Vector3 collisionPosition = collision.contacts[0].point;
 

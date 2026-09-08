@@ -6,8 +6,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public TextMeshProUGUI gameOverUI;
-    public TextMeshProUGUI baseDestroyedUI;
+    public GameObject gameOverUI;
+    public GameObject victoryUI;
 
     public bool subBaseDestroyed;
 
@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("Game Over!");
+        ClearMobs();
+        
         gameOverUI.gameObject.SetActive(true);
 
         allowSpawning = false;
@@ -45,6 +47,8 @@ public class GameManager : MonoBehaviour
     {
         //baseDestroyedUI.gameObject.SetActive(true);
         subBaseDestroyed = true;
+
+        AudioManager.Instance.PlayDemolishSound();
 
         newSpawner.SetActive(true);
     }
@@ -71,7 +75,9 @@ public class GameManager : MonoBehaviour
     public void MainBaseDestroyed()
     {
         ClearMobs();
-        baseDestroyedUI.gameObject.SetActive(true);
+
+        AudioManager.Instance.PlayDemolishSound();
+        victoryUI.gameObject.SetActive(true);
 
         allowSpawning = false;
     }
