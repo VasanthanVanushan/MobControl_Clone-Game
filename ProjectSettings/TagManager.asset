@@ -10,6 +10,7 @@ TagManager:
   - CollisionEffect
   - TAZOFX
   - MainBase
+  - Obstacle
   layers:
   - Default
   - TransparentFX
@@ -17,13 +18,13 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
+  - Obstacle Layer
+  - PlayerMobLayer
   - Suimono_Water
   - Suimono_Depth
   - Suimono_Screen
   - 
-  - 
+  - EnemyMobLayer
   - 
   - 
   - 
