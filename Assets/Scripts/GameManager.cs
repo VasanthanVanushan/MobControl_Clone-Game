@@ -12,7 +12,6 @@ public class GameManager : MonoBehaviour
     public bool subBaseDestroyed;
 
     public GameObject mobParent;
-    public GameObject collisionEffect;
     public Transform collisionEffectParent;
 
     public GameObject newSpawner;
@@ -20,7 +19,7 @@ public class GameManager : MonoBehaviour
     public bool allowSpawning = true;
     
 
-     private void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
@@ -64,7 +63,7 @@ public class GameManager : MonoBehaviour
         for (int i = mobParent.transform.childCount - 1; i >= 0; i--)
         {
             Transform child = mobParent.transform.GetChild(i);
-            Instantiate(collisionEffect,child.position, Quaternion.identity,collisionEffectParent);
+            Instantiate(GlobalReferences.Instance.collisionEffect,child.position, Quaternion.identity,collisionEffectParent);
             
             Destroy(child.gameObject);
         }

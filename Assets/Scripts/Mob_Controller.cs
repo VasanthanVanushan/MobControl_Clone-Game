@@ -7,8 +7,6 @@ public class Mob_Controller : MonoBehaviour
     public float moveSpeed = 5f;
     private Rigidbody rb;
     public HashSet<int> passedGates = new HashSet<int>();
-
-    public GameObject collisionEffect;
     public Transform collisionEffectParent;
 
     void Start()
@@ -33,7 +31,7 @@ public class Mob_Controller : MonoBehaviour
             Vector3 collisionPosition = collision.contacts[0].point;
 
             // Create collision effect
-            Instantiate(collisionEffect, collisionPosition, Quaternion.identity,collisionEffectParent);
+            Instantiate(GlobalReferences.Instance.collisionEffect, collisionPosition, Quaternion.identity,collisionEffectParent);
             StartCoroutine(DestroyMobs(collision.gameObject));
         }
     }

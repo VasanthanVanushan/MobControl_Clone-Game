@@ -6,7 +6,6 @@ public class EnemyBase : MonoBehaviour
     public int baseValue = 100;
 
     private int currentValue;
-    public GameObject explosionEffect;
 
     private void Start()
     {
@@ -45,7 +44,7 @@ public class EnemyBase : MonoBehaviour
             GameManager.Instance.MainBaseDestroyed();
         }
 
-        Instantiate(explosionEffect, transform.position, Quaternion.identity);
+        Instantiate(GlobalReferences.Instance.explosionEffect, transform.position, Quaternion.identity);
 
         Destroy(transform.root.gameObject);
     }

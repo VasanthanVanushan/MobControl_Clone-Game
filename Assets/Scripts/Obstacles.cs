@@ -8,8 +8,6 @@ public class Obstacle : MonoBehaviour
 
     private int mobCount = 0;
 
-    public GameObject brokenEffect;
-
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Mob"))
@@ -20,7 +18,7 @@ public class Obstacle : MonoBehaviour
 
             if (mobCount >= requiredMobs)
             {
-                Instantiate(brokenEffect,transform.position,Quaternion.identity);
+                Instantiate(GlobalReferences.Instance.brokenEffect,transform.position,Quaternion.identity);
                 StartCoroutine(BreakObstacles());
             }
         }
