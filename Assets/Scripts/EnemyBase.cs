@@ -3,13 +3,29 @@ using TMPro;
 
 public class EnemyBase : MonoBehaviour
 {
-    public int baseValue = 100;
+    public int minSubBaseValue = 50;
+    public int maxSubBaseValue = 100;
+    public int minMainBaseValue = 100;
+    public int maxMainBaseValue = 200;
+
+    private int baseValue;
 
     private int currentValue;
 
+    public TMP_Text healthText;
+
     private void Start()
     {
+        if (CompareTag("MainBase"))
+        {
+            baseValue = Random.Range(minMainBaseValue, maxMainBaseValue);
+        }
+        else
+        {
+            baseValue = Random.Range(minSubBaseValue, maxSubBaseValue);
+        }
         currentValue = baseValue;
+        healthText.text = baseValue.ToString();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -20,6 +36,7 @@ public class EnemyBase : MonoBehaviour
         // One mob reached the base
         currentValue--;
 
+        UpdateUI(currentValue);
         
         // Remove the mob after it reaches the base
         Destroy(other.gameObject);
@@ -31,7 +48,10 @@ public class EnemyBase : MonoBehaviour
         }
     }
 
-    
+    private void UpdateUI(int currentValue)
+    {
+        healthText.text = currentValue.ToString();
+    }
 
     private void DestroyBase()
     {

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3830450348195295547}
   - component: {fileID: 5723477453049926686}
   - component: {fileID: 2509449280502717915}
+  - component: {fileID: 6435223036661723388}
   m_Layer: 6
   m_Name: Obstacle (1)
   m_TagString: Untagged
@@ -108,6 +109,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6435223036661723388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4900985043640449640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4010b9a8a2cfc2c4b9629e886f6205e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredMobs: 30
 --- !u!1 &5571689756662022286
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,4 +245,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   requiredMobs: 30
-  brokenEffect: {fileID: 3129670564246582268, guid: b768c5afcc078424380661fc9309b436, type: 3}
