@@ -63,9 +63,10 @@ public class GameManager : MonoBehaviour
         for (int i = mobParent.transform.childCount - 1; i >= 0; i--)
         {
             Transform child = mobParent.transform.GetChild(i);
-            Instantiate(GlobalReferences.Instance.collisionEffect,child.position, Quaternion.identity,collisionEffectParent);
-            
-            Destroy(child.gameObject);
+
+            EffectPool.Instance.PlayEffect(child.position);
+
+            MobPool.Instance.ReturnMob(child.gameObject);
         }
     }
 

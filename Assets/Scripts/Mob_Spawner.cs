@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Mob_Spawner : MonoBehaviour
 {
-    public GameObject mobPrefab;
     public Transform spawnPoint;
     public float spawnInterval = 1f;
     private float spawnTimer = 0f;
@@ -34,7 +33,7 @@ public class Mob_Spawner : MonoBehaviour
                     particle.Play();
                 }
 
-                Instantiate(mobPrefab, spawnPoint.position, Quaternion.identity, mobParent);
+                MobPool.Instance.GetMob(spawnPoint.position,Quaternion.identity);
 
                 spawnTimer = 0f;
             }

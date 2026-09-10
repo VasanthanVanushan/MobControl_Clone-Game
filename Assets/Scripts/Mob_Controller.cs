@@ -31,15 +31,11 @@ public class Mob_Controller : MonoBehaviour
             Vector3 collisionPosition = collision.contacts[0].point;
 
             // Create collision effect
-            Instantiate(GlobalReferences.Instance.collisionEffect, collisionPosition, Quaternion.identity,collisionEffectParent);
-            StartCoroutine(DestroyMobs(collision.gameObject));
+            EffectPool.Instance.PlayEffect(collisionPosition);
+
+            MobPool.Instance.ReturnMob(collision.gameObject);
+            MobPool.Instance.ReturnMob(gameObject);
         }
     }
 
-    private IEnumerator DestroyMobs(GameObject enemyMob)
-    {
-        yield return new WaitForSeconds(0.15f);
-        Destroy(enemyMob);
-        Destroy(gameObject);
-    }
 }
