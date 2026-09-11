@@ -33,8 +33,9 @@ public class Mob_Controller : MonoBehaviour
             // Create collision effect
             EffectPool.Instance.PlayEffect(collisionPosition);
 
-            MobPool.Instance.ReturnMob(collision.gameObject);
             MobPool.Instance.ReturnMob(gameObject);
+
+            EnemyMobPool.Instance.ReturnEnemy(collision.gameObject);
         }
     }
 

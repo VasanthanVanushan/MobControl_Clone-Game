@@ -12,9 +12,12 @@ public class GameManager : MonoBehaviour
     public bool subBaseDestroyed;
 
     public GameObject mobParent;
+    public GameObject enemyMobParent;
+
     public Transform collisionEffectParent;
 
     public GameObject newSpawner;
+    public GameObject newBaseUI;
 
     public bool allowSpawning = true;
     
@@ -35,6 +38,9 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("Game Over!");
         ClearMobs();
+
+        //ClearEnemyMobs();
+
         gameOverUI.gameObject.SetActive(true);
 
         allowSpawning = false;
@@ -48,12 +54,19 @@ public class GameManager : MonoBehaviour
         AudioManager.Instance.PlayDemolishSound();
 
         newSpawner.SetActive(true);
+        newBaseUI.SetActive(true);
+
+        ClearMobs();
+        ClearEnemyMobs();
     }
 
     public void ClearMobs()
     {
         StartCoroutine(MobClearing());
-        
+    }
+    public void ClearEnemyMobs()
+    {
+        StartCoroutine(EnemyMobClearing());
     }
 
     private IEnumerator MobClearing()
@@ -70,10 +83,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IEnumerator EnemyMobClearing()
+    {
+        yield return new WaitForSeconds(0.25f);
+
+        for (int i = enemyMobParent.transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = enemyMobParent.transform.GetChild(i);
+
+            EffectPool.Instance.PlayEffect(child.position);
+
+            EnemyMobPool.Instance.ReturnEnemy(child.gameObject);
+        }
+    }
+
     public void MainBaseDestroyed()
     {
-        ClearMobs();
-
         AudioManager.Instance.PlayDemolishSound();
         victoryUI.gameObject.SetActive(true);
 

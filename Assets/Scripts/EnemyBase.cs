@@ -39,7 +39,8 @@ public class EnemyBase : MonoBehaviour
         UpdateUI(currentValue);
         
         // Remove the mob after it reaches the base
-        Destroy(other.gameObject);
+        MobPool.Instance.ReturnMob(other.gameObject);
+
 
         // Check if base should be destroyed
         if (currentValue <= 0)

@@ -4,8 +4,6 @@ using TMPro;
 public class Mob_MultiplierGate : MonoBehaviour
 {
     public int multiplier = 2;
-    public GameObject mobPrefab;
-    public Transform mobParent;
     private int gateID;
     public TMP_Text multiplierText;
 
@@ -17,7 +15,6 @@ public class Mob_MultiplierGate : MonoBehaviour
 
     private void Start()
     {
-        mobParent = GameObject.FindGameObjectWithTag("MobParent").transform;
         UpdateMultiplierText();
     }
 
@@ -39,12 +36,13 @@ public class Mob_MultiplierGate : MonoBehaviour
         mob.passedGates.Add(gateID);
 
         Vector3 spawnPosition = other.transform.position;
+        Quaternion spawnRotation = other.transform.rotation;
 
         for (int i = 1; i < multiplier; i++)
         {
             Vector3 offset = new Vector3(i * 0.65f, 0f, 0f);
 
-            GameObject newMob = Instantiate(mobPrefab, spawnPosition + offset,other.transform.rotation,mobParent);
+            GameObject newMob = MobPool.Instance.GetMob(spawnPosition + offset,spawnRotation);
 
             Mob_Controller newMobController = newMob.GetComponent<Mob_Controller>();
 
