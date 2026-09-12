@@ -23,6 +23,8 @@ public class MenuManager : MonoBehaviour
     {
         int currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
 
+        AudioManager.Instance.RestartGameMusic();
+
         LoadingScreen.Instance.LoadScene(currentScene);
     }
 

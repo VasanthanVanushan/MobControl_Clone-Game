@@ -785,8 +785,10 @@ MonoBehaviour:
   victoryUI: {fileID: 0}
   subBaseDestroyed: 0
   mobParent: {fileID: 0}
+  enemyMobParent: {fileID: 0}
   collisionEffectParent: {fileID: 0}
   newSpawner: {fileID: 0}
+  newBaseUI: {fileID: 0}
   allowSpawning: 1
 --- !u!4 &1009254771
 Transform:

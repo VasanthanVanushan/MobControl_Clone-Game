@@ -33,6 +33,7 @@ public class Mob_Spawner : MonoBehaviour
                     particle.Play();
                 }
 
+                AudioManager.Instance.PlayMobSpawnSound();
                 MobPool.Instance.GetMob(spawnPoint.position,Quaternion.identity);
 
                 spawnTimer = 0f;

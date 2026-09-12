@@ -1,4 +1,3 @@
-// MobPool.cs
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,18 +23,30 @@ public class MobPool : MonoBehaviour
         }
     }
 
-    public GameObject GetMob(Vector3 position, Quaternion rotation)
+    public GameObject GetMob(Vector3 position, Quaternion rotation, bool activate = true)
     {
         if (mobPool.Count == 0)
         {
             GameObject mob = Instantiate(mobPrefab, mobParent);
+            mob.SetActive(false);
             mobPool.Enqueue(mob);
         }
 
         GameObject selectedMob = mobPool.Dequeue();
 
+        Mob_Controller mobController = selectedMob.GetComponent<Mob_Controller>();
+
+        if (mobController != null)
+        {
+            mobController.ResetMob();
+        }
+
         selectedMob.transform.SetPositionAndRotation(position, rotation);
-        selectedMob.SetActive(true);
+
+        if (activate)
+        {
+            selectedMob.SetActive(true);
+        }
 
         return selectedMob;
     }

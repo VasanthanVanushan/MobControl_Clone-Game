@@ -22,6 +22,11 @@ public class Mob_Controller : MonoBehaviour
         rb.linearVelocity = new Vector3(0f,rb.linearVelocity.y,moveSpeed);
     }
 
+    public void ResetMob()
+    {
+        passedGates.Clear();
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("EnemyMob"))
