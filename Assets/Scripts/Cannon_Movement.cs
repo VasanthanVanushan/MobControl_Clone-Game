@@ -27,15 +27,15 @@ public class Cannon_Movement : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKey(KeyCode.A))
-        {
-            transform.position += Vector3.left * moveSpeed * Time.deltaTime;;
-        }
+        //if (Input.GetKey(KeyCode.A))
+        //{
+        //    transform.position += Vector3.left * moveSpeed * Time.deltaTime;;
+        //}
 
-        if (Input.GetKey(KeyCode.D))
-        {
-            transform.position += Vector3.right * moveSpeed * Time.deltaTime;;
-        }
+        //if (Input.GetKey(KeyCode.D))
+        //{
+        //    transform.position += Vector3.right * moveSpeed * Time.deltaTime;;
+        //}
 
         // Mouse button pressed
         if (Input.GetMouseButtonDown(0))
