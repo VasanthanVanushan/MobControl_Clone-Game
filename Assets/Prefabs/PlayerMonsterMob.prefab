@@ -560,7 +560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7b6a56a036ff3c49821a8be865b8b0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 6
   collisionEffectParent: {fileID: 0}
 --- !u!54 &5573839066177738009
 Rigidbody:

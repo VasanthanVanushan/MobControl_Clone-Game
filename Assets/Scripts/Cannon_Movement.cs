@@ -43,7 +43,7 @@ public class Cannon_Movement : MonoBehaviour
             isDragging = true;
             lastMouseX = Input.mousePosition.x;
 
-            mobSpawner.SpawnMob();
+            TrySpawnMob();
         }
 
         if (Input.GetMouseButton(0) && isDragging)
@@ -51,7 +51,7 @@ public class Cannon_Movement : MonoBehaviour
             float currentMouseX = Input.mousePosition.x;
             float mouseDeltaX = currentMouseX - lastMouseX;
 
-            mobSpawner.SpawnMob();
+            TrySpawnMob();
 
             transform.position += Vector3.right * mouseDeltaX * moveSpeed * Time.deltaTime;
 
@@ -71,6 +71,20 @@ public class Cannon_Movement : MonoBehaviour
         MoveToNextPosition();
     }
 
+    private void TrySpawnMob()
+    {
+        if (GameManager.Instance == null)
+            return;
+
+        if (!GameManager.Instance.allowSpawning)
+            return;
+
+        if (mobSpawner == null)
+            return;
+
+        mobSpawner.SpawnMob();
+    }
+
     private void MoveToNextPosition()
     {
         if (GameManager.Instance == null)
@@ -83,13 +97,12 @@ public class Cannon_Movement : MonoBehaviour
             return;
 
 
-        //transform.parent.position = nextCannonPosition;
-
+        hasMovedToNextPosition = true;
 
         speedEffect.gameObject.SetActive(true);       
 
         StartCoroutine(Delay());
-        hasMovedToNextPosition = true;
+        
     }
 
     private IEnumerator Delay()
@@ -97,7 +110,9 @@ public class Cannon_Movement : MonoBehaviour
         yield return new WaitForSeconds(1f);
         playerAnimator.SetTrigger("NewPosition");
 
+
         GameManager.Instance.ClearMobs();
+        GameManager.Instance.ClearEnemyMobs();
 
         yield return new WaitForSeconds(2f);
         GameManager.Instance.allowSpawning = true;

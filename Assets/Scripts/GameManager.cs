@@ -14,8 +14,6 @@ public class GameManager : MonoBehaviour
     public GameObject mobParent;
     public GameObject enemyMobParent;
 
-    public Transform collisionEffectParent;
-
     public GameObject newSpawner;
     public GameObject newBaseUI;
 
@@ -37,19 +35,20 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("Game Over!");
-        ClearMobs();
 
+        allowSpawning = false;
+
+        ClearMobs();
         //ClearEnemyMobs();
 
         gameOverUI.gameObject.SetActive(true);
-
-        allowSpawning = false;
     }
 
     public void baseDestroyed()
     {
-        //baseDestroyedUI.gameObject.SetActive(true);
         subBaseDestroyed = true;
+
+        allowSpawning = false;
 
         AudioManager.Instance.PlayDemolishSound();
 
@@ -77,7 +76,7 @@ public class GameManager : MonoBehaviour
         {
             Transform child = mobParent.transform.GetChild(i);
 
-            EffectPool.Instance.PlayEffect(child.position);
+            //EffectPool.Instance.PlayEffect(child.position);
 
             MobPool.Instance.ReturnMob(child.gameObject);
         }
@@ -91,7 +90,7 @@ public class GameManager : MonoBehaviour
         {
             Transform child = enemyMobParent.transform.GetChild(i);
 
-            EffectPool.Instance.PlayEffect(child.position);
+            //EffectPool.Instance.PlayEffect(child.position);
 
             EnemyMobPool.Instance.ReturnEnemy(child.gameObject);
         }

@@ -213,8 +213,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   multiplier: 2
-  mobPrefab: {fileID: 600630416064006172, guid: 7bf1d46911caed343bfb5d0af353f981, type: 3}
-  mobParent: {fileID: 0}
   multiplierText: {fileID: 57226125971490151}
 --- !u!114 &6633239497911957140
 MonoBehaviour:
@@ -228,7 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 811927273ccf7b84daaa5adb313202c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementRange: 3
+  movementRange: 0.9
   moveSpeed: 3
   movementChance: 0.4
 --- !u!1 &4629885255328504747

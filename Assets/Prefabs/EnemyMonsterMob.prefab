@@ -1182,7 +1182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c40f5cd097101db49a2c68449a990ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 6
 --- !u!136 &5322293307562868836
 CapsuleCollider:
   m_ObjectHideFlags: 0
