@@ -50,4 +50,9 @@ public class PauseManager : MonoBehaviour
         else
             PauseGame();
     }
+
+    public bool IsPaused()
+    {
+        return isPaused;
+    }
 }

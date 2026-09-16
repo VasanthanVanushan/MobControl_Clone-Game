@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Cannon_Movement : MonoBehaviour
 {
@@ -27,19 +28,21 @@ public class Cannon_Movement : MonoBehaviour
 
     void Update()
     {
-        //if (Input.GetKey(KeyCode.A))
-        //{
-        //    transform.position += Vector3.left * moveSpeed * Time.deltaTime;;
-        //}
-
-        //if (Input.GetKey(KeyCode.D))
-        //{
-        //    transform.position += Vector3.right * moveSpeed * Time.deltaTime;;
-        //}
+        // Completely ignore cannon input while paused
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused())
+        {
+            isDragging = false;
+            return;
+        }
 
         // Mouse button pressed
         if (Input.GetMouseButtonDown(0))
         {
+            //Ignore UI clicks
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
             isDragging = true;
             lastMouseX = Input.mousePosition.x;
 
