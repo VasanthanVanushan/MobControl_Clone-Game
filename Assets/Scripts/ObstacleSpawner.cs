@@ -5,48 +5,36 @@ public class ObstacleSpawner : MonoBehaviour
     [Header("Obstacle Prefabs")]
     public GameObject[] obstaclePrefabs;
 
-    [Header("Base Settings")]
-    public float startZ = 0f;
-    public float baseDistance = 55f;
+    [Header("Obstacle Areas")]
+    public float firstAreaStart = 0f;
+    public float firstAreaEnd = 50f;
 
-    [Header("Obstacle Spawn Area")]
-    public float safeDistanceFromBase = 15f;
-    public float obstacleAreaLength = 25f;
+    public float secondAreaStart = 60f;
+    public float secondAreaEnd = 110f;
+
+    [Header("Obstacles Per Area")]
+    public int obstaclesPerArea = 3;
 
     [Header("Position")]
     public float minX = -6f;
     public float maxX = 6f;
 
-    [Header("Spacing")]
-    public float minDistanceFromPrevious = 8f;
+    [Header("Minimum Distance From Previous")]
+    public float minDistanceX = 3f;
+    public float minDistanceZ = 8f;
 
-    [Header("Level Length")]
-    public int numberOfSections = 4;
-
-    private float lastSpawnZ;
-
-    void Start()
+    private void Start()
     {
         SpawnObstacles();
     }
 
     private void SpawnObstacles()
     {
-        lastSpawnZ = startZ;
-
-        for (int i = 0; i < numberOfSections; i++)
-        {
-            float sectionStart = startZ + (i * baseDistance);
-
-            float obstacleStart = sectionStart + safeDistanceFromBase;
-
-            float obstacleEnd = obstacleStart + obstacleAreaLength;
-
-            SpawnRandomObstacle(obstacleStart, obstacleEnd);
-        }
+        SpawnObstaclesInArea(firstAreaStart, firstAreaEnd);
+        SpawnObstaclesInArea(secondAreaStart, secondAreaEnd);
     }
 
-    private void SpawnRandomObstacle(float obstacleStart, float obstacleEnd)
+    private void SpawnObstaclesInArea(float areaStart, float areaEnd)
     {
         if (obstaclePrefabs == null || obstaclePrefabs.Length == 0)
         {
@@ -54,22 +42,110 @@ public class ObstacleSpawner : MonoBehaviour
             return;
         }
 
-        float minimumZ = Mathf.Max(obstacleStart,lastSpawnZ + minDistanceFromPrevious);
+        float previousX = 0f;
+        float previousZ = areaStart;
 
-        float randomZ = Random.Range(minimumZ,obstacleEnd);
+        for (int i = 0; i < obstaclesPerArea; i++)
+        {
+            float randomX;
 
-        // Random X position
-        float randomX = Random.Range(minX, maxX);
+            // First obstacle can spawn anywhere
+            if (i == 0)
+            {
+                randomX = Random.Range(minX, maxX);
+            }
+            else
+            {
+                // Choose a position at least minDistanceX
+                // away from the previous obstacle
+                float minXPosition = previousX + minDistanceX;
+                float maxXPosition = previousX - minDistanceX;
 
-        // Random obstacle prefab
-        int randomIndex = Random.Range(0,obstaclePrefabs.Length);
+                bool canSpawnRight = minXPosition <= maxX;
+                bool canSpawnLeft = maxXPosition >= minX;
 
-        GameObject selectedObstacle = obstaclePrefabs[randomIndex];
+                if (canSpawnRight && canSpawnLeft)
+                {
+                    if (Random.value > 0.5f)
+                    {
+                        randomX = Random.Range(
+                            minXPosition,
+                            maxX
+                        );
+                    }
+                    else
+                    {
+                        randomX = Random.Range(
+                            minX,
+                            maxXPosition
+                        );
+                    }
+                }
+                else if (canSpawnRight)
+                {
+                    randomX = Random.Range(
+                        minXPosition,
+                        maxX
+                    );
+                }
+                else if (canSpawnLeft)
+                {
+                    randomX = Random.Range(
+                        minX,
+                        maxXPosition
+                    );
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        "Not enough X space for another obstacle."
+                    );
 
-        Vector3 spawnPosition = new Vector3(randomX,transform.position.y,randomZ);
+                    return;
+                }
+            }
 
-        Instantiate(selectedObstacle,spawnPosition,Quaternion.identity,transform);
+            // Next obstacle must be at least this far forward
+            float minimumZ = previousZ + minDistanceZ;
 
-        lastSpawnZ = randomZ;
+            if (minimumZ > areaEnd)
+            {
+                Debug.LogWarning(
+                    "Not enough Z space for all obstacles."
+                );
+
+                return;
+            }
+
+            float randomZ = Random.Range(
+                minimumZ,
+                areaEnd
+            );
+
+            int randomIndex = Random.Range(
+                0,
+                obstaclePrefabs.Length
+            );
+
+            GameObject selectedObstacle =
+                obstaclePrefabs[randomIndex];
+
+            Vector3 spawnPosition = new Vector3(
+                randomX,
+                transform.position.y,
+                randomZ
+            );
+
+            Instantiate(
+                selectedObstacle,
+                spawnPosition,
+                Quaternion.identity,
+                transform
+            );
+
+            // Remember this obstacle
+            previousX = randomX;
+            previousZ = randomZ;
+        }
     }
 }

@@ -10,7 +10,7 @@ public class Obstacle : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Mob"))
+        if (collision.gameObject.CompareTag("Mob") || collision.gameObject.CompareTag("EnemyMob"))
         {
             mobCount++;
 

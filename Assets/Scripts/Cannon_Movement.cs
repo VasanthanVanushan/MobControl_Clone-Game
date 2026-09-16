@@ -4,10 +4,10 @@ using UnityEngine.EventSystems;
 
 public class Cannon_Movement : MonoBehaviour
 {
-    public float moveSpeed = 7f;
+    public float moveSpeed = 0.02f;
 
     private bool isDragging = false;
-    private float lastMouseX;
+    private float lastFingerX;
 
     public Mob_Spawner mobSpawner;
 
@@ -36,43 +36,75 @@ public class Cannon_Movement : MonoBehaviour
         }
 
         // Mouse button pressed
-        if (Input.GetMouseButtonDown(0))
+        HandleTouchInput();
+
+        MoveToNextPosition();
+    }
+
+    private void HandleTouchInput()
+    {
+        // No touch = no spawning
+        if (Input.touchCount == 0)
         {
-            //Ignore UI clicks
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            isDragging = false;
+            return;
+        }
+
+        Touch touch = Input.GetTouch(0);
+
+        // Finger touched the screen
+        if (touch.phase == TouchPhase.Began)
+        {
+            // Ignore UI touches
+            if (EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject(touch.fingerId))
             {
+                isDragging = false;
                 return;
             }
+
             isDragging = true;
-            lastMouseX = Input.mousePosition.x;
-
-            TrySpawnMob();
+            lastFingerX = touch.position.x;
         }
 
-        if (Input.GetMouseButton(0) && isDragging)
+        // If finger is currently touching the screen
+        if (isDragging)
         {
-            float currentMouseX = Input.mousePosition.x;
-            float mouseDeltaX = currentMouseX - lastMouseX;
-
+            // Spawn mob continuously while finger is touching
             TrySpawnMob();
 
-            transform.position += Vector3.right * mouseDeltaX * moveSpeed * Time.deltaTime;
+            // Move cannon only when the finger moves
+            if (touch.phase == TouchPhase.Moved)
+            {
+                float currentFingerX = touch.position.x;
 
-            lastMouseX = currentMouseX;
+                // Calculate horizontal finger movement
+                float deltaX = currentFingerX - lastFingerX;
+
+                // Move cannon based on finger movement
+                transform.position += Vector3.right * deltaX * moveSpeed;
+
+                // Update previous finger position
+                lastFingerX = currentFingerX;
+            }
         }
 
-        if (Input.GetMouseButtonUp(0))
+        // Finger released
+        if (touch.phase == TouchPhase.Ended ||
+            touch.phase == TouchPhase.Canceled)
         {
             isDragging = false;
         }
 
-        //Clamp cannon position 
-        Vector3 position = transform.position; 
-        position.x = Mathf.Clamp(position.x, minX, maxX); 
-        transform.position = position;
+        // Clamp cannon position
+        Vector3 position = transform.position;
 
-        MoveToNextPosition();
+        position.x = Mathf.Clamp(position.x, minX, maxX);
+
+        transform.position = position;
     }
+
+
 
     private void TrySpawnMob()
     {

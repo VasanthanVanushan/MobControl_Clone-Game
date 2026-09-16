@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4724269126529306197}
   - component: {fileID: 7062233204737547310}
   - component: {fileID: 1091517808727081854}
+  - component: {fileID: -3865592342365273184}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -28,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 8848282914926026929}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 10.9}
-  m_LocalScale: {x: 0.025, y: 0.5, z: 4.047596}
+  m_LocalPosition: {x: 0, y: 0.35, z: 10.9}
+  m_LocalScale: {x: 0.6, y: 0.7, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -108,3 +109,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-3865592342365273184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8848282914926026929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4010b9a8a2cfc2c4b9629e886f6205e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredMobs: 50

@@ -165,7 +165,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnPoint: {fileID: 14137984}
   spawnInterval: 0.45
-  mobParent: {fileID: 131016062}
   cannonAnimator: {fileID: 6773213094030135748}
   spawnEffect: {fileID: 8219351353181194528, guid: 12dadb66e3c117349bc5dde0a05a9764, type: 3}
 --- !u!1 &131016061
@@ -215,7 +214,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &148592112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,7 +283,7 @@ MonoBehaviour:
   - {fileID: 7014965964327846187, guid: 67cbe29dd284e69469ac537c128ca394, type: 3}
   - {fileID: 7956905358946885722, guid: 8b895443bfc584d409feb3615e57a1f2, type: 3}
   - {fileID: 4091679335542166113, guid: 19c767e5ebc1d9b43a56e10a580c78d7, type: 3}
-  decorationCount: 25
+  decorationCount: 20
   minX: -4
   maxX: 4
   minZ: 0
@@ -339,7 +338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   collisionEffectPrefab: {fileID: 3099530893381442203, guid: d451cdd3c8ddeae44ad36669b31e6a65, type: 3}
-  poolSize: 300
+  poolSize: 100
   effectParent: {fileID: 1245702550}
 --- !u!4 &175726893
 Transform:
@@ -1053,7 +1052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mobPrefab: {fileID: 2511378269630334133, guid: d9041921cb0376d46865f7ae993f0538, type: 3}
-  poolSize: 800
+  poolSize: 200
   mobParent: {fileID: 131016062}
 --- !u!4 &686174160
 Transform:
@@ -1525,7 +1524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdac82721627f714c94173210250b33f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 7
+  moveSpeed: 0.02
   mobSpawner: {fileID: 14137985}
   minX: -4
   maxX: 4
@@ -1708,7 +1707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyMobPrefab: {fileID: 4299573440591075774, guid: bb38247782e79724ca9cd3548e31afe8, type: 3}
-  poolSize: 400
+  poolSize: 200
   enemyMobParent: {fileID: 1789596444}
 --- !u!4 &1271656534
 Transform:
@@ -1786,18 +1785,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   obstaclePrefabs:
-  - {fileID: 5571689756662022286, guid: 96444664dcb0e1f4bbd6bbec170d860c, type: 3}
-  - {fileID: 161395366121584163, guid: 08b2f04a6c64a4d45b04251952340df7, type: 3}
-  - {fileID: 8121119547471600608, guid: c9bdb8ad6ddb9cf4ca5f7365a3433d1a, type: 3}
-  - {fileID: 2132494595973873583, guid: 099fa3411d1b2fe4ea3ce8dfe3f547fc, type: 3}
-  startZ: 0
-  baseDistance: 55
-  safeDistanceFromBase: 10
-  obstacleAreaLength: 25
-  minX: -3
-  maxX: 3
-  minDistanceFromPrevious: 8
-  numberOfSections: 4
+  - {fileID: 8848282914926026929, guid: f10f784cdadc5194f87c76d0fb3d03e5, type: 3}
+  - {fileID: 5298476442202865330, guid: 407470c57d5710b4fbc2e85564ff1530, type: 3}
+  - {fileID: 3244076658212794885, guid: 309ed2482b148fb40be2ae1814fc1e5f, type: 3}
+  firstAreaStart: 8
+  firstAreaEnd: 25
+  secondAreaStart: 65
+  secondAreaEnd: 85
+  obstaclesPerArea: 2
+  minX: -4
+  maxX: 4
+  minDistanceX: 2
+  minDistanceZ: 6
 --- !u!4 &1515941001
 Transform:
   m_ObjectHideFlags: 0
@@ -1807,7 +1806,7 @@ Transform:
   m_GameObject: {fileID: 1515940999}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.35, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3402,10 +3401,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2968e60c99269dd4c9e84e0c9b3f3c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSubBaseValue: 50
-  maxSubBaseValue: 100
-  minMainBaseValue: 100
-  maxMainBaseValue: 200
+  minSubBaseValue: 80
+  maxSubBaseValue: 160
+  minMainBaseValue: 200
+  maxMainBaseValue: 250
   healthText: {fileID: 8812481575718226707}
 --- !u!4 &2877613585793182139
 Transform:
@@ -3963,10 +3962,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2968e60c99269dd4c9e84e0c9b3f3c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSubBaseValue: 50
-  maxSubBaseValue: 100
-  minMainBaseValue: 100
-  maxMainBaseValue: 200
+  minSubBaseValue: 80
+  maxSubBaseValue: 160
+  minMainBaseValue: 200
+  maxMainBaseValue: 250
   healthText: {fileID: 950331475821319691}
 --- !u!1 &4875565244278332353
 GameObject:
@@ -4129,7 +4128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnPoint: {fileID: 8274878191632230542}
   horizontalSpawnRange: 3.5
-  spawnInterval: 0.3
+  spawnInterval: 0.22
 --- !u!4 &5631707632251621748
 Transform:
   m_ObjectHideFlags: 0
@@ -4179,7 +4178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnPoint: {fileID: 6693999374797776188}
   horizontalSpawnRange: 3.5
-  spawnInterval: 0.3
+  spawnInterval: 0.22
 --- !u!114 &5714201330008870259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5786,11 +5785,11 @@ SceneRoots:
   - {fileID: 991163393}
   - {fileID: 4784624987501200143}
   - {fileID: 1098199638}
-  - {fileID: 1515941001}
   - {fileID: 1181232453}
   - {fileID: 1198179171}
   - {fileID: 686174160}
   - {fileID: 175726893}
   - {fileID: 1271656534}
   - {fileID: 7064768348917671316}
+  - {fileID: 1515941001}
   - {fileID: 148592113}

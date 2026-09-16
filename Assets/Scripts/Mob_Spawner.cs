@@ -5,7 +5,6 @@ public class Mob_Spawner : MonoBehaviour
     public Transform spawnPoint;
     public float spawnInterval = 1f;
     private float spawnTimer = 0f;
-    public Transform mobParent;
 
     public Animator cannonAnimator;
     public GameObject spawnEffect;

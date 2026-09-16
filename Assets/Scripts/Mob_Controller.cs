@@ -7,12 +7,10 @@ public class Mob_Controller : MonoBehaviour
     public float moveSpeed = 5f;
     private Rigidbody rb;
     public HashSet<int> passedGates = new HashSet<int>();
-    public Transform collisionEffectParent;
 
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        collisionEffectParent = GameObject.FindGameObjectWithTag("CollisionEffect").transform;
     }
 
     void FixedUpdate()
