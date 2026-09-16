@@ -228,13 +228,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   decorations:
+  - {fileID: 8696666649243164646, guid: 80e3950225f404343b29d36a1f861ca6, type: 3}
+  - {fileID: 6364863460864628819, guid: 7ce1053896f256a47840039618c95200, type: 3}
+  - {fileID: 2866238565870810384, guid: 8accee58e49c69a45ab07ffd479f275a, type: 3}
+  - {fileID: 176473803053874719, guid: 6e4d683894650bb4dbf7f2e6236de694, type: 3}
+  - {fileID: 2261823047985322467, guid: ca5eee3d0a8d3c7479229f8a381db572, type: 3}
+  - {fileID: 8429069531705457524, guid: 18601b61990528444b270a34f0d0d8b2, type: 3}
+  - {fileID: 6738158920669405419, guid: 2fb41780441e33e4b83e318881931c5a, type: 3}
+  - {fileID: 662002845809867365, guid: f04275a320013664eb9d6b99adfb2257, type: 3}
+  - {fileID: 8634590841155827383, guid: 7299da760f3db0f4fbdb5b98a936adc3, type: 3}
+  - {fileID: 634918519236158639, guid: 32c5b0e8c44f8b4428852bd3ddd19670, type: 3}
+  - {fileID: 1286893767027708846, guid: 3f8e52ac96b8430498715ef47d9f99e5, type: 3}
+  - {fileID: 3253895105578110607, guid: 2f0b8c4de9bcb144bb5d9cb2f561e49f, type: 3}
   - {fileID: 4634008631697292393, guid: 47aea38588b08174b8be14cf5d8353f4, type: 3}
-  - {fileID: 2905431171560103253, guid: 70864421031c2c34abf077c135a3111b, type: 3}
+  - {fileID: 7624612412974933857, guid: b10ba395628bfda468cbdb013c8766b0, type: 3}
+  - {fileID: 4490915368847842812, guid: cd5e489a754ed654da30c99ae84c15d4, type: 3}
+  - {fileID: 85204009640361810, guid: 2a066fee5c1b0094e8ccc926f6b0ec9c, type: 3}
+  - {fileID: 7328123668764991373, guid: c47444d0e6b663f4e8e15270977a0714, type: 3}
+  - {fileID: 19388159685757287, guid: 8c274dfd5f3cc3d4b881e5d5a030d139, type: 3}
+  - {fileID: 4373530158809024341, guid: d17504c68212ff049b0afa9efa376f49, type: 3}
+  - {fileID: 2639849377701308987, guid: c9437c97732c1214288b39380740aea4, type: 3}
+  - {fileID: 6363832147661920260, guid: ba0a1b4bc9a58544a9625b75ac6aa2f5, type: 3}
+  - {fileID: 6753597251386851390, guid: 39d430701d8c62349a0197eca93a9582, type: 3}
+  - {fileID: 453268667064635404, guid: 2bf45dd091714c3408932546140deacc, type: 3}
+  - {fileID: 1662330087533892242, guid: 726b3ba2a53bf0c45b26cedbdef9a70e, type: 3}
+  - {fileID: 4188401933340815661, guid: 111c9b31d73c10845b94946acdb0addb, type: 3}
+  - {fileID: 3244034659934839435, guid: bd1aab7b8ed364e43af6b03b76974833, type: 3}
+  - {fileID: 1780500470459524075, guid: 83be9887ddb53af43857fbd3c04ca18d, type: 3}
+  - {fileID: 8815968823287848238, guid: d1f8395b0c65b474bbe2833c8badf6a9, type: 3}
+  - {fileID: 5716951726479617820, guid: 5e5b68aac2b0fc948a6e2bc9cc950338, type: 3}
+  - {fileID: 1233516420031466338, guid: 68b023799483d1648a9eaed91b9a9dcf, type: 3}
+  - {fileID: 8996156938002117866, guid: 196a7db3e7104ea478cbb73118cffa49, type: 3}
+  - {fileID: 7204473458352235636, guid: 2e0566879cad8174d8189e3926ff21b0, type: 3}
+  - {fileID: 7558994309177211951, guid: a7a02959fa078294c95a7704524a82c6, type: 3}
+  - {fileID: 7183377145980302881, guid: 58e597ff59974bc499cf590749f267a0, type: 3}
+  - {fileID: 2383003200644842879, guid: 10f0b6566a63e854daeb0903be3977ee, type: 3}
+  - {fileID: 7926984726962889325, guid: 54bf66fc932da1140b2ce7dac1256d71, type: 3}
+  - {fileID: 8006334935521254912, guid: 4ee66d38e4b8c9348bd74b1435d69799, type: 3}
+  - {fileID: 1698976027183071978, guid: 576f857f9c4489444bc8852c31303690, type: 3}
+  - {fileID: 355277592256998204, guid: 78d2529cbc6aa974a9c7ff6a639060ba, type: 3}
+  - {fileID: 255312863512156878, guid: 9fbe00b696aa64746a36e6c59b15d90f, type: 3}
+  - {fileID: 6586909819842093074, guid: 6a27a07e5e30ca3469251b1daed6c8f8, type: 3}
+  - {fileID: 5280277581383962320, guid: e62b07c1759ac0c49b55422aae66d4d7, type: 3}
+  - {fileID: 8309565986093153642, guid: 274713d53dfaa5340811af3d500f41a2, type: 3}
+  - {fileID: 4025371779440855533, guid: aa6b5d837b0dc4940a8f6656a892a3d3, type: 3}
+  - {fileID: 3664800116911818408, guid: 98171b4d996c96d4fafb4caee3ac5cd1, type: 3}
+  - {fileID: 732555643727829992, guid: 63da55a4fafd9e84c9d3d24dad7e17a3, type: 3}
+  - {fileID: 5855919462765536904, guid: 815804fe358ea8d46b9012ac55813b28, type: 3}
+  - {fileID: 2834302763377155329, guid: 4fbe6d1be58cdd047afe704d1dab5286, type: 3}
+  - {fileID: 2553021526277813037, guid: 33880d6bfe020b746a3f4f03e2f0a02f, type: 3}
+  - {fileID: 1653283290751063496, guid: 61b7631ff6ab7d84a8e84542ebec9413, type: 3}
+  - {fileID: 2600775813046969022, guid: fc80905af8993534989b028aea972f99, type: 3}
+  - {fileID: 2912185788503816350, guid: 70e0a3c83e7844e45ab9278864d67ced, type: 3}
   - {fileID: 7014965964327846187, guid: 67cbe29dd284e69469ac537c128ca394, type: 3}
-  - {fileID: 4091679335542166113, guid: 19c767e5ebc1d9b43a56e10a580c78d7, type: 3}
   - {fileID: 7956905358946885722, guid: 8b895443bfc584d409feb3615e57a1f2, type: 3}
   - {fileID: 4091679335542166113, guid: 19c767e5ebc1d9b43a56e10a580c78d7, type: 3}
-  decorationCount: 20
+  decorationCount: 25
   minX: -4
   maxX: 4
   minZ: 0
@@ -2156,15 +2205,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2640,7 +2689,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.000030518, y: 0}
-  m_SizeDelta: {x: 45, y: 45}
+  m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1476513223800665126
 MonoBehaviour:
@@ -2803,15 +2852,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3128,15 +3177,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3158,15 +3207,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3192,7 +3241,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 2.7, y: 0}
-  m_SizeDelta: {x: 35, y: 35}
+  m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2613509526302158425
 GameObject:
@@ -3584,15 +3633,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -3618,7 +3667,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 2.7, y: 0}
-  m_SizeDelta: {x: 35, y: 35}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3638411503742352544
 MonoBehaviour:
@@ -3998,7 +4047,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 40, y: 40}
+  m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!33 &5042374106145041034
 MeshFilter:
@@ -4312,7 +4361,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 35, y: 35}
+  m_SizeDelta: {x: 65, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6210988786481297017
 MonoBehaviour:
@@ -4456,7 +4505,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 50}
+  m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &6582821463882013856
 MeshRenderer:
@@ -4660,15 +4709,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4768,8 +4817,7 @@ PrefabInstance:
       value: camping forest with environment
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8653879411974043449, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
@@ -5078,15 +5126,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.8, b: 0.8, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: d113ae74e6689ee46b0904df5381546d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -5284,7 +5332,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 40, y: 40}
+  m_SizeDelta: {x: 75, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8156418765647055804
 CanvasRenderer:
@@ -5743,5 +5791,5 @@ SceneRoots:
   - {fileID: 686174160}
   - {fileID: 175726893}
   - {fileID: 1271656534}
-  - {fileID: 148592113}
   - {fileID: 7064768348917671316}
+  - {fileID: 148592113}

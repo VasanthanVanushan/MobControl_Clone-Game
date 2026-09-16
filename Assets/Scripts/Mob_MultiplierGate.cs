@@ -7,7 +7,7 @@ public class Mob_MultiplierGate : MonoBehaviour
     private int gateID;
 
     public TMP_Text multiplierText;
-    float spacing = 0.65f;
+    public float spacing = 1f;
 
     private void Awake()
     {
@@ -39,13 +39,25 @@ public class Mob_MultiplierGate : MonoBehaviour
         Vector3 spawnPosition = other.transform.position;
         Quaternion spawnRotation = other.transform.rotation;
 
+        float direction;
+
+        if (transform.position.x < 0f)
+        {
+            direction = 1f;
+        }
+        else
+        {
+            direction = -1f;
+        }
+
         for (int i = 1; i < multiplier; i++)
         {
-            Vector3 offset = new Vector3(i * 0.65f, 0f, 0f);
-            float xOffset = (i - (multiplier - 1) / 2f) * spacing;
+            float xOffset = i * spacing * direction;
+            Vector3 newSpawnPosition = spawnPosition + new Vector3(xOffset,0f,0f);
+            
 
             // Get mob WITHOUT activating it
-            GameObject newMob = MobPool.Instance.GetMob(spawnPosition + offset,spawnRotation,false);
+            GameObject newMob = MobPool.Instance.GetMob(newSpawnPosition,spawnRotation,false);
 
             Mob_Controller newMobController = newMob.GetComponent<Mob_Controller>();
 

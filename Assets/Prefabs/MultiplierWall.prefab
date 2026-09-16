@@ -214,6 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   multiplier: 2
   multiplierText: {fileID: 57226125971490151}
+  spacing: 0.8
 --- !u!114 &6633239497911957140
 MonoBehaviour:
   m_ObjectHideFlags: 0
