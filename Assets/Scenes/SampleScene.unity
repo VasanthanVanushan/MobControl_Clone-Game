@@ -167,6 +167,7 @@ MonoBehaviour:
   spawnInterval: 0.45
   mobParent: {fileID: 131016062}
   cannonAnimator: {fileID: 6773213094030135748}
+  spawnEffect: {fileID: 8219351353181194528, guid: 12dadb66e3c117349bc5dde0a05a9764, type: 3}
 --- !u!1 &131016061
 GameObject:
   m_ObjectHideFlags: 0

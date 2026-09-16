@@ -8,6 +8,7 @@ public class Mob_Spawner : MonoBehaviour
     public Transform mobParent;
 
     public Animator cannonAnimator;
+    public GameObject spawnEffect;
 
     void Update()
     {
@@ -29,6 +30,11 @@ public class Mob_Spawner : MonoBehaviour
                 AudioManager.Instance.PlayMobSpawnSound();
 
                 MobPool.Instance.GetMob(spawnPoint.position,Quaternion.identity);
+                
+                if (spawnEffect != null)
+                {
+                    Instantiate(spawnEffect,spawnPoint.position,Quaternion.identity);
+                }
 
                 spawnTimer = 0f;
             }
