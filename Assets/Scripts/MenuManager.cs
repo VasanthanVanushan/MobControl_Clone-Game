@@ -5,6 +5,7 @@ public class MenuManager : MonoBehaviour
 {
     public static MenuManager Instance;
     private bool isLoading = false;
+    public int streakCount;
 
     public void Awake()
     {
@@ -18,6 +19,11 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+    public void Start()
+    {
+        streakCount = PlayerPrefs.GetInt("StreakCount", 0);
+    }
+
     
     //Button for restart
     public void RestartGame()
@@ -27,6 +33,11 @@ public class MenuManager : MonoBehaviour
             return;
         }
         isLoading = true;
+
+
+        streakCount = 0;
+        PlayerPrefs.SetInt("StreakCount", streakCount);
+        PlayerPrefs.Save();
         
         int currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
 
@@ -45,6 +56,21 @@ public class MenuManager : MonoBehaviour
         LoadingScreen.Instance.LoadScene(0);
     }
 
+    public void PauseHome()
+    {
+        if (isLoading)
+        {
+            return;
+        }
+        isLoading = true;
+
+        streakCount = 0;
+        PlayerPrefs.SetInt("StreakCount", streakCount);
+        PlayerPrefs.Save();
+
+        LoadingScreen.Instance.LoadScene(0);
+    }
+
     public void PlayGame()
     {
         if (isLoading)
@@ -54,6 +80,22 @@ public class MenuManager : MonoBehaviour
         isLoading = true;
         LoadingScreen.Instance.LoadScene(1);
     }
+
+    public void NextGame()
+    {
+        if (isLoading)
+        {
+            return;
+        }
+        isLoading = true;
+        
+        int currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+
+        AudioManager.Instance.RestartGameMusic();
+
+        LoadingScreen.Instance.LoadScene(currentScene);
+    }
+
 
 
 

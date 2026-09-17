@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -104,9 +105,16 @@ public class AudioManager : MonoBehaviour
 
     public void PlayVictorySound()
     {
-        DemolishSource.Stop();
         BGMSource.Stop();
         EndSource.Stop();
+
+        StartCoroutine(DelayVictory());
+    }
+
+    private IEnumerator DelayVictory()
+    {
+        yield return new WaitForSeconds(1f);
+        DemolishSource.Stop();
         EndSource.PlayOneShot(victorySound);
     }
 

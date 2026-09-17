@@ -4,10 +4,25 @@ public class EnemyMob_Spawner : MonoBehaviour
 {
     public Transform spawnPoint;
     public float horizontalSpawnRange = 4f;
-    public float spawnInterval = 1f;
+    public float spawnInterval = 0.3f;
+
+    [SerializeField] private float difficultyDecrease = 0.01f;
+    [SerializeField] private float minimumSpawnInterval = 0.18f;
 
     private float spawnTimer = 0f;
 
+
+    private void Start()
+    {
+        // Get the saved streak
+        int streakCount = PlayerPrefs.GetInt("StreakCount", 0);
+
+        // Reduce spawn interval based on streak
+        spawnInterval = Mathf.Max(minimumSpawnInterval,spawnInterval - (streakCount * difficultyDecrease));
+
+        Debug.Log("Current Streak: " + streakCount);
+        Debug.Log("Enemy Spawn Interval: " + spawnInterval);
+    }
 
     void Update()
     {

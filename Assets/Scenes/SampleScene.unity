@@ -283,7 +283,7 @@ MonoBehaviour:
   - {fileID: 7014965964327846187, guid: 67cbe29dd284e69469ac537c128ca394, type: 3}
   - {fileID: 7956905358946885722, guid: 8b895443bfc584d409feb3615e57a1f2, type: 3}
   - {fileID: 4091679335542166113, guid: 19c767e5ebc1d9b43a56e10a580c78d7, type: 3}
-  decorationCount: 35
+  decorationCount: 40
   minX: -4
   maxX: 4
   minZ: 0
@@ -1475,6 +1475,8 @@ MonoBehaviour:
   newSpawner: {fileID: 9091238489553152324}
   newBaseUI: {fileID: 7838045114591741513}
   allowSpawning: 1
+  streakCount: 0
+  topScoreStreak: 0
 --- !u!4 &991163393
 Transform:
   m_ObjectHideFlags: 0
@@ -1873,7 +1875,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdac82721627f714c94173210250b33f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 0.02
+  moveSpeed: 0.015
   mobSpawner: {fileID: 14137985}
   minX: -4
   maxX: 4
@@ -3422,7 +3424,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1198179172}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: Home
+        m_MethodName: PauseHome
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4361,7 +4363,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnPoint: {fileID: 8274878191632230542}
   horizontalSpawnRange: 3.5
-  spawnInterval: 0.22
+  spawnInterval: 0.3
+  difficultyDecrease: 0.01
+  minimumSpawnInterval: 0.18
 --- !u!4 &5631707632251621748
 Transform:
   m_ObjectHideFlags: 0
@@ -4411,7 +4415,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawnPoint: {fileID: 6693999374797776188}
   horizontalSpawnRange: 3.5
-  spawnInterval: 0.22
+  spawnInterval: 0.3
+  difficultyDecrease: 0.01
+  minimumSpawnInterval: 0.18
 --- !u!114 &5714201330008870259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4616,7 +4622,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1198179172}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: RestartGame
+        m_MethodName: NextGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4712,7 +4718,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6693999374797776188
 Transform:
   m_ObjectHideFlags: 0
@@ -4899,6 +4905,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2737416795607300812, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737416795607300812, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 2737416795607300812, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.93
+      objectReference: {fileID: 0}
     - target: {fileID: 3399911374067068053, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.8
@@ -4942,6 +4960,18 @@ PrefabInstance:
     - target: {fileID: 4279783382228150971, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
       propertyPath: m_Name
       value: camping forest with environment
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156645587235365496, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -54.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156645587235365496, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156645587235365496, guid: 400b0857f7b63d64bae1d156d24723f3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.74
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5311,7 +5341,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 4.2}
+  m_AnchoredPosition: {x: 0, y: 4.84}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8156418765647055804
@@ -5570,8 +5600,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4283190527
+  m_fontColor: {r: 1, g: 0.2999999, b: 0.2999999, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5583,13 +5613,13 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 2425
+  m_TextStyleHashCode: 97690656
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25
-  m_fontSizeBase: 25
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

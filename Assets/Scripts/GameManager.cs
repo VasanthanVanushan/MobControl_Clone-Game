@@ -19,6 +19,11 @@ public class GameManager : MonoBehaviour
 
     public bool allowSpawning = true;
     private bool gameOverTriggered = false;
+    private bool gameVictoryTriggered = false;
+
+
+    public int streakCount;
+    public int topScoreStreak;
     
 
     private void Awake()
@@ -33,6 +38,13 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        streakCount = PlayerPrefs.GetInt("StreakCount", 0);
+        topScoreStreak = PlayerPrefs.GetInt("TopScoreStreak", 0);
+    }
+
+
     public void GameOver()
     {
         if (gameOverTriggered)
@@ -46,7 +58,8 @@ public class GameManager : MonoBehaviour
 
         AudioManager.Instance.PlayGameOverSound();
 
-        gameOverUI.gameObject.SetActive(true);
+        StartCoroutine(DelayGameOver());
+        //gameOverUI.gameObject.SetActive(true);
 
         gameOverTriggered = true;
     }
@@ -105,10 +118,52 @@ public class GameManager : MonoBehaviour
 
     public void MainBaseDestroyed()
     {
+        if (gameVictoryTriggered)
+            return;
+
         AudioManager.Instance.PlayVictorySound();
-        victoryUI.gameObject.SetActive(true);
+        StartCoroutine(DelayVictory());
+        //victoryUI.gameObject.SetActive(true);
 
         allowSpawning = false;
+
+        gameVictoryTriggered = true;
+    }
+
+
+    private IEnumerator DelayGameOver()
+    {
+        yield return new WaitForSeconds(0.5f);
+        gameOverUI.gameObject.SetActive(true);
+
+        
+        streakCount = 0;
+        PlayerPrefs.SetInt("StreakCount", streakCount);
+        PlayerPrefs.Save();
+
+        Debug.Log("Streak" + streakCount);
+        Debug.Log("Top : "+ topScoreStreak);
+    }
+
+    private IEnumerator DelayVictory()
+    {
+        yield return new WaitForSeconds(1f);
+        victoryUI.gameObject.SetActive(true);
+
+        
+        streakCount++;
+
+        if(topScoreStreak < streakCount)
+        {
+            topScoreStreak = streakCount;
+            PlayerPrefs.SetInt("TopScoreStreak", topScoreStreak);
+        }
+
+        PlayerPrefs.SetInt("StreakCount", streakCount);
+        PlayerPrefs.Save();
+
+        Debug.Log("Streak" + streakCount);
+        Debug.Log("Top : "+ topScoreStreak);
     }
 
 }
