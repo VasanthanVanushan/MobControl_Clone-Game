@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class Mob_Spawner : MonoBehaviour
 {
@@ -17,6 +18,12 @@ public class Mob_Spawner : MonoBehaviour
 
     public void SpawnMob()
     {
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused())
+            return;
+        
+         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
+            
         if (GameManager.Instance.allowSpawning)
         {
             if (spawnTimer >= spawnInterval)

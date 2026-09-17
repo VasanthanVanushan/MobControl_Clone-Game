@@ -51,8 +51,8 @@ public class LoadingScreen : MonoBehaviour
 
     private IEnumerator LoadSceneAsync(int sceneIndex)
     {
-        // Reset time scale
-        Time.timeScale = 1f;
+        // Pause the game immediately
+        Time.timeScale = 0f;
 
         // Show loading panel
         if (loadingPanel != null)
@@ -127,6 +127,9 @@ public class LoadingScreen : MonoBehaviour
         {
             loadingPanel.SetActive(false);
         }
+
+        // Resume the game after loading is complete
+        Time.timeScale = 1f;
 
         loadingCoroutine = null;
     }
