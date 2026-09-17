@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     public GameObject newBaseUI;
 
     public bool allowSpawning = true;
+    private bool gameOverTriggered = false;
     
 
     private void Awake()
@@ -34,14 +35,20 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        Debug.Log("Game Over!");
+        if (gameOverTriggered)
+            return;
+        //Debug.Log("Game Over!");
 
         allowSpawning = false;
 
         ClearMobs();
         //ClearEnemyMobs();
 
+        AudioManager.Instance.PlayGameOverSound();
+
         gameOverUI.gameObject.SetActive(true);
+
+        gameOverTriggered = true;
     }
 
     public void baseDestroyed()
@@ -98,7 +105,7 @@ public class GameManager : MonoBehaviour
 
     public void MainBaseDestroyed()
     {
-        AudioManager.Instance.PlayDemolishSound();
+        AudioManager.Instance.PlayVictorySound();
         victoryUI.gameObject.SetActive(true);
 
         allowSpawning = false;

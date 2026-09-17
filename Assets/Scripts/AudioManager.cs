@@ -8,6 +8,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource ClashSource;
     public AudioSource DemolishSource;
     public AudioSource CannonSource;
+    public AudioSource EndSource;
 
 
     [Header ("Audio Clips")]
@@ -16,6 +17,9 @@ public class AudioManager : MonoBehaviour
     public AudioClip clashSound;
     public AudioClip demolishSound;
     public AudioClip cannonMobSpawnSound;
+
+    public AudioClip gameOverSound;
+    public AudioClip victorySound;
 
 
 
@@ -89,6 +93,21 @@ public class AudioManager : MonoBehaviour
     public void PlayMobSpawnSound()
     {
         CannonSource.PlayOneShot(cannonMobSpawnSound);
+    }
+
+    public void PlayGameOverSound()
+    {
+        BGMSource.Stop();
+        EndSource.Stop();
+        EndSource.PlayOneShot(gameOverSound);
+    }
+
+    public void PlayVictorySound()
+    {
+        DemolishSource.Stop();
+        BGMSource.Stop();
+        EndSource.Stop();
+        EndSource.PlayOneShot(victorySound);
     }
 
 }
