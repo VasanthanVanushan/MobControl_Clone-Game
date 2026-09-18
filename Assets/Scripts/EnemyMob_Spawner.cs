@@ -4,10 +4,10 @@ public class EnemyMob_Spawner : MonoBehaviour
 {
     public Transform spawnPoint;
     public float horizontalSpawnRange = 4f;
-    public float spawnInterval = 0.3f;
+    public float spawnInterval = 0.34f;
 
     [SerializeField] private float difficultyDecrease = 0.01f;
-    [SerializeField] private float minimumSpawnInterval = 0.18f;
+    [SerializeField] private float minimumSpawnInterval = 0.22f;
 
     private float spawnTimer = 0f;
 

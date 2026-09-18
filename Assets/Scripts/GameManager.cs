@@ -24,6 +24,10 @@ public class GameManager : MonoBehaviour
 
     public int streakCount;
     public int topScoreStreak;
+
+    public TextMeshProUGUI currentStreak;
+    public TextMeshProUGUI streakRecord;
+
     
 
     private void Awake()
@@ -42,6 +46,9 @@ public class GameManager : MonoBehaviour
     {
         streakCount = PlayerPrefs.GetInt("StreakCount", 0);
         topScoreStreak = PlayerPrefs.GetInt("TopScoreStreak", 0);
+
+        currentStreak.text = "Current Streak : " + streakCount;
+        streakRecord.text = "Streak Record : " + topScoreStreak;
     }
 
 
@@ -148,8 +155,6 @@ public class GameManager : MonoBehaviour
     private IEnumerator DelayVictory()
     {
         yield return new WaitForSeconds(1f);
-        victoryUI.gameObject.SetActive(true);
-
         
         streakCount++;
 
@@ -161,6 +166,11 @@ public class GameManager : MonoBehaviour
 
         PlayerPrefs.SetInt("StreakCount", streakCount);
         PlayerPrefs.Save();
+
+        currentStreak.text = "Current Streak : " + streakCount;
+        streakRecord.text = "Streak Record : " + topScoreStreak;
+
+        victoryUI.gameObject.SetActive(true);
 
         Debug.Log("Streak" + streakCount);
         Debug.Log("Top : "+ topScoreStreak);
