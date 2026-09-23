@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,6 +7,8 @@ public class MenuManager : MonoBehaviour
     public static MenuManager Instance;
     private bool isLoading = false;
     public int streakCount;
+
+    public GameObject aboutPanel;
 
     public void Awake()
     {
@@ -96,7 +99,25 @@ public class MenuManager : MonoBehaviour
         LoadingScreen.Instance.LoadScene(currentScene);
     }
 
+    public void ShowAbout()
+    {
+        aboutPanel.SetActive(true);
+    }
 
+    public void HideAbout()
+    {
+        aboutPanel.SetActive(false);
+    }
+
+    private void OnApplicationQuit()
+    {
+        if ((SceneManager.GetActiveScene().buildIndex == 1) && !GameManager.Instance.gameVictoryTriggered)
+        {
+            streakCount = 0;
+            PlayerPrefs.SetInt("StreakCount", 0);
+            PlayerPrefs.Save();
+        }
+    }
 
 
 }

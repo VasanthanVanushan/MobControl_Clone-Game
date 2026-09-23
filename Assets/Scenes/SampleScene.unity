@@ -283,7 +283,7 @@ MonoBehaviour:
   - {fileID: 7014965964327846187, guid: 67cbe29dd284e69469ac537c128ca394, type: 3}
   - {fileID: 7956905358946885722, guid: 8b895443bfc584d409feb3615e57a1f2, type: 3}
   - {fileID: 4091679335542166113, guid: 19c767e5ebc1d9b43a56e10a580c78d7, type: 3}
-  decorationCount: 50
+  decorationCount: 55
   minX: -4
   maxX: 4
   minZ: 0
@@ -1612,6 +1612,7 @@ MonoBehaviour:
   newSpawner: {fileID: 9091238489553152324}
   newBaseUI: {fileID: 7838045114591741513}
   allowSpawning: 1
+  gameVictoryTriggered: 0
   streakCount: 0
   topScoreStreak: 0
   currentStreak: {fileID: 1130850987}

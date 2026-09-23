@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
 
     public bool allowSpawning = true;
     private bool gameOverTriggered = false;
-    private bool gameVictoryTriggered = false;
+    public bool gameVictoryTriggered = false;
 
 
     public int streakCount;
